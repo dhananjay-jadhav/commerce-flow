@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import { CreateOrderCommand } from '../../../libs/contracts/src/events';
+import { CreateOrderCommand } from '@commerce-flow/contracts';
 
 export type OrderStatus = 'PENDING_PAYMENT' | 'CONFIRMED';
 

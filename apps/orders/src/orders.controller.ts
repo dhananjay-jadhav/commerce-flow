@@ -1,7 +1,7 @@
 import { Controller, Inject } from '@nestjs/common';
 import { ClientKafka, MessagePattern, Payload, EventPattern } from '@nestjs/microservices';
-import { CreateOrderCommand, OrderCreatedEvent, PaymentAuthorizedEvent } from '../../../libs/contracts/src/events';
-import { newId } from '../../../libs/common/src/id';
+import { CreateOrderCommand, OrderCreatedEvent, PaymentAuthorizedEvent } from '@commerce-flow/contracts';
+import { newId } from '@commerce-flow/common';
 import { OrdersService } from './orders.service';
 
 @Controller()

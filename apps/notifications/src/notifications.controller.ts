@@ -1,6 +1,6 @@
 import { Controller } from '@nestjs/common';
 import { EventPattern, Payload } from '@nestjs/microservices';
-import { OrderConfirmedEvent } from '../../../libs/contracts/src/events';
+import { OrderConfirmedEvent } from '@commerce-flow/contracts';
 
 @Controller()
 export class NotificationsController {

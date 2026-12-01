@@ -13,7 +13,7 @@
     "dev:orders": "tsx watch apps/orders/src/main.ts",
     "dev:payments": "tsx watch apps/payments/src/main.ts",
     "dev:notifications": "tsx watch apps/notifications/src/main.ts",
-    "build": "npx nx run-many -t build",
+    "build": "npx nx run-many -t build --skip-nx-cache",
     "test": "npx nx run-many -t test",
     "infra:up": "docker compose -f infra/docker-compose.yml up -d",
     "infra:down": "docker compose -f infra/docker-compose.yml down",

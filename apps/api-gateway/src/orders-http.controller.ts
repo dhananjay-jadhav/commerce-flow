@@ -1,7 +1,7 @@
 import { Body, Controller, Inject, OnModuleInit, Post } from '@nestjs/common';
 import { ClientKafka } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
-import { CreateOrderCommand } from '../../../libs/contracts/src/events';
+import { CreateOrderCommand } from '@commerce-flow/contracts';
 
 @Controller('orders')
 export class OrdersHttpController implements OnModuleInit {

@@ -16,6 +16,13 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,
-    "types": ["node"]
+    "types": ["node"],
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@commerce-flow/common": ["libs/common/index.ts"],
+      "@commerce-flow/messaging": ["libs/messaging/index.ts"],
+      "@commerce-flow/contracts": ["libs/contracts/index.ts"]
+    }
   }
 }

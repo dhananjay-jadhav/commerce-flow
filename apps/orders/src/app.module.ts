@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule } from '@nestjs/microservices';
-import { kafkaClientOptions } from '../../../libs/messaging/src/kafka.options';
+import { kafkaClientOptions } from '@commerce-flow/messaging';
 import { OrdersController } from './orders.controller';
 import { OrdersService } from './orders.service';
 
