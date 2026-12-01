@@ -1,0 +1,10 @@
+{
+  "name": "notifications",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@commerce-flow/contracts": "workspace:*",
+    "@commerce-flow/messaging": "workspace:*"
+  }
+}

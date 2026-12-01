@@ -7,7 +7,7 @@ import { PaymentsService } from './payments.service';
 @Controller()
 export class PaymentsController {
   constructor(
-    private readonly paymentsService: PaymentsService,
+    @Inject(PaymentsService) private readonly paymentsService: PaymentsService,
     @Inject('COMMERCE_EVENTS') private readonly events: ClientKafka,
   ) {}
 

@@ -5,6 +5,10 @@
   "description": "AI-assisted NestJS microservices learning repository",
   "license": "UNLICENSED",
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
   "engines": {
     "node": ">=26.0.0"
   },

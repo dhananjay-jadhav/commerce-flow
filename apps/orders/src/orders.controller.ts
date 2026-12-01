@@ -7,7 +7,7 @@ import { OrdersService } from './orders.service';
 @Controller()
 export class OrdersController {
   constructor(
-    private readonly ordersService: OrdersService,
+    @Inject(OrdersService) private readonly ordersService: OrdersService,
     @Inject('COMMERCE_EVENTS') private readonly events: ClientKafka,
   ) {}
 
