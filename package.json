@@ -1,0 +1,40 @@
+{
+  "name": "commerce-flow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-assisted NestJS microservices learning repository",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev:gateway": "tsx watch apps/api-gateway/src/main.ts",
+    "dev:orders": "tsx watch apps/orders/src/main.ts",
+    "dev:payments": "tsx watch apps/payments/src/main.ts",
+    "dev:notifications": "tsx watch apps/notifications/src/main.ts",
+    "build": "npx nx run-many -t build",
+    "test": "npx nx run-many -t test",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "infra:logs": "docker compose -f infra/docker-compose.yml logs -f"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/microservices": "^12.0.0",
+    "@nestjs/platform-express": "^12.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "nx": "^24.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.0"
+  },
+  "packageManager": "yarn@4.19.0"
+}
