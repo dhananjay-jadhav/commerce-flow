@@ -2,6 +2,9 @@
 
 A moderately complex NestJS microservices monorepo designed for hands-on GitHub Copilot learning. The project is intentionally staged: the first milestone uses in-memory persistence so you can learn repository navigation, prompts, planning, multi-file edits, Kafka workflows and tests before introducing PostgreSQL, Redis, migrations, outbox and MCP.
 
+<img width="1725" height="1125" alt="image" src="https://github.com/user-attachments/assets/df5f2742-6dfa-4d90-8f3c-0d3e17ef235c" />
+
+
 ## Business domain
 
 CommerceFlow models an order lifecycle:
