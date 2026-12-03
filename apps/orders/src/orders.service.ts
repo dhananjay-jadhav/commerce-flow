@@ -34,11 +34,16 @@ export class OrdersService {
     return order;
   }
 
-  confirm(orderId: string): OrderRecord | undefined {
+  confirm(
+    orderId: string,
+  ): { order: OrderRecord; newlyConfirmed: boolean } | undefined {
     const order = this.orders.get(orderId);
     if (!order) return undefined;
+    if (order.status === 'CONFIRMED') {
+      return { order, newlyConfirmed: false };
+    }
     order.status = 'CONFIRMED';
-    return order;
+    return { order, newlyConfirmed: true };
   }
 
   findById(orderId: string): OrderRecord | undefined {

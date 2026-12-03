@@ -25,11 +25,13 @@ export class OrdersController {
 
   @EventPattern('payments.authorized')
   onPaymentAuthorized(@Payload() event: PaymentAuthorizedEvent): void {
-    const order = this.ordersService.confirm(event.orderId);
-    if (!order) {
+    const confirmation = this.ordersService.confirm(event.orderId);
+    if (!confirmation) {
       console.error(`Received payment authorization for unknown order ${event.orderId}`);
       return;
     }
+    if (!confirmation.newlyConfirmed) return;
+    const { order } = confirmation;
     this.events.emit('orders.confirmed', {
       eventId: newId(), eventType: 'orders.confirmed', schemaVersion: 1,
       occurredAt: new Date().toISOString(), orderId: order.orderId,
