@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { ClientKafka } from '@nestjs/microservices';
-import type { PaymentAuthorizedEvent } from '@commerce-flow/contracts';
+import type { OrderConfirmedEvent, PaymentAuthorizedEvent } from '@commerce-flow/contracts';
 import { OrdersController } from './orders.controller';
 import { OrdersService } from './orders.service';
 
@@ -41,6 +41,23 @@ test('emits one confirmation for the first payment authorization', () => {
 
   assert.equal(emitted.length, 1);
   assert.equal(emitted[0].topic, 'orders.confirmed');
+
+  const event = emitted[0].event as OrderConfirmedEvent;
+  assert.match(
+    event.eventId,
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+  );
+  assert.equal(new Date(event.occurredAt).toISOString(), event.occurredAt);
+  assert.deepEqual(event, {
+    eventId: event.eventId,
+    eventType: 'orders.confirmed',
+    schemaVersion: 1,
+    occurredAt: event.occurredAt,
+    orderId: order.orderId,
+    customerId: order.customerId,
+    totalAmount: order.totalAmount,
+    currency: order.currency,
+  });
 });
 
 test('does not emit another confirmation for duplicate authorization', () => {
