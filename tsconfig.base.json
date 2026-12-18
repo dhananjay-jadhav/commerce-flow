@@ -3,7 +3,9 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "target": "ES2022",
-    "lib": ["ES2022"],
+    "lib": [
+      "ES2022"
+    ],
     "declaration": true,
     "removeComments": true,
     "emitDecoratorMetadata": true,
@@ -16,13 +18,24 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "baseUrl": ".",
     "ignoreDeprecations": "6.0",
     "paths": {
-      "@commerce-flow/common": ["libs/common/index.ts"],
-      "@commerce-flow/messaging": ["libs/messaging/index.ts"],
-      "@commerce-flow/contracts": ["libs/contracts/index.ts"]
+      "@commerce-flow/common": [
+        "libs/common/index.ts"
+      ],
+      "@commerce-flow/messaging": [
+        "libs/messaging/index.ts"
+      ],
+      "@commerce-flow/contracts": [
+        "libs/contracts/index.ts"
+      ],
+      "@commerce-flow/database": [
+        "libs/database/index.ts"
+      ]
     }
   }
 }

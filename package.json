@@ -36,8 +36,11 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
+    "@nx/js": "24.1.0",
+    "@swc/helpers": "~0.5.18",
     "@types/node": "^26.0.0",
     "nx": "^24.1.0",
+    "tslib": "^2.3.0",
     "tsx": "^4.20.6",
     "typescript": "^6.0.0"
   },
